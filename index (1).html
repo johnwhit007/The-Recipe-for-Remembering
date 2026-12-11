@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Recipe for Remembering</title>
+<meta name="claude:search" content="A presenter-run workshop on memorable learning and the power of story, shown on one shared screen. The whole group tries a list round and a story round of a recall experiment, votes in quick polls by typing numbers in the chat, builds a tagged wall of childhood memories, and votes on remixes of a dry course reading. Learning-science cards and discussion prompts follow each part.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, lively workshop host; plain instructions an audience can follow literally
+   IDEA: a well-used family recipe notebook, steps in order, things that stick
+   PICTURE: each working step is the picture; big timers and poll bars read on a shared screen
+   COLOUR and TYPE: marigold field, ink, magenta accent; Rozha One titles + Hind body
+   LAYOUT: one column of steps, wide cards; stacks cleanly on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110b);--ink:light-dark(#1d1a16,#f6efe2);--mute:light-dark(#5f574b,#b9ad99);--sun:light-dark(#f2a900,#e2a000);--sunink:#1d1a16;--mag:light-dark(#a3195b,#ff83bb);--soft:light-dark(#fff5d9,#251c11);--line:light-dark(#eadfc6,#3a2f22);--card:light-dark(#ffffff,#1e1710)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(32px,4vw,46px)}h3{font-size:25px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
+button,input,textarea{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}.btn:focus-visible,.chip:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+input,textarea{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.small{font-size:15px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sun);color:var(--sunink)}
+header h1{font-size:clamp(42px,6vw,66px);margin:0}
+header p{margin:.2em 0 1.2em;font-size:20px;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:10px}
+nav a{flex:1 1 180px;display:block;text-decoration:none;color:var(--sunink);background:#fff8e3;border:2px solid var(--sunink);border-radius:14px;padding:12px 16px;min-height:44px}
+nav a b{font-family:"Rozha One",Georgia,serif;font-weight:400;font-size:22px;display:block;line-height:1.1}
+nav a span{font-size:14px}
+nav a[aria-current=page]{background:var(--sunink);color:#fff8e3}
+</style>
+<header class="band"><div class="wrap">
+  <h1>The Recipe for Remembering</h1>
+  <p>Memorable moments in learning. We'll do this together on one screen. When there's a vote, type the number of your answer in the chat.</p>
+  <nav>
+    <a href="#feel"><b>1. Feel it</b><span>A list round and a story round</span></a>
+    <a href="#name"><b>2. Name it</b><span>What made your memories stick?</span></a>
+    <a href="#use"><b>3. Use it</b><span>Remix a dry reading, then vote</span></a>
+    <a href="#moment"><b>The moment</b><span>What the science says happened</span></a>
+  </nav>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.step{border:2px solid var(--line);border-radius:16px;padding:20px clamp(16px,3vw,28px);margin:0 0 18px;background:var(--card)}
+.num{display:inline-block;font-weight:600;color:var(--mag);font-size:15px;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.timer{font-family:"Rozha One",Georgia,serif;font-size:clamp(48px,8vw,80px);line-height:1;color:var(--mag);min-width:2ch}
+.card{background:var(--soft);border-radius:14px;padding:22px 24px;font-size:22px;line-height:1.7;margin-top:14px}
+.card ol{columns:2;margin:0;padding-left:1.4em}.card b{color:var(--mag)}
+.hide{display:none!important}
+.bars .b{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 64px;gap:10px;align-items:center;margin:8px 0}
+.bars .t{height:30px;background:var(--soft);border-radius:8px;overflow:hidden}.bars .f{height:100%;background:var(--sun);transition:width .5s}
+.bars .f.m{background:var(--mag)}.bars .v{text-align:right;font-weight:600;white-space:nowrap}
+.poll{border:3px solid var(--mag);border-radius:16px;padding:18px clamp(16px,3vw,26px);margin:0 0 18px;background:var(--card)}
+.poll .q{font-family:"Rozha One",Georgia,serif;font-size:26px;line-height:1.15;margin:4px 0 4px}
+.poll .o{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;gap:8px;align-items:center;margin:10px 0}
+.poll .k{font-family:"Rozha One",Georgia,serif;font-size:28px;text-align:center;color:var(--mag)}
+.poll .lab{display:flex;justify-content:space-between;gap:8px;font-weight:500}.poll .lab span:last-child{white-space:nowrap;font-weight:600}
+.poll .t{height:14px;background:var(--soft);border-radius:7px;overflow:hidden;margin-top:4px}.poll .f{height:100%;background:var(--mag);transition:width .4s}
+.pm{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.talk{background:var(--soft);border-radius:16px;padding:18px clamp(16px,3vw,26px);margin:18px 0}
+.talk ul{margin:6px 0 0;padding-left:1.2em}.talk li{margin:6px 0}
+.sci{background:var(--ink);color:var(--bg);border-radius:16px;padding:22px clamp(16px,3vw,28px);margin:24px 0 0}
+.sci h3{color:var(--sun)}.sci dl{margin:0}.sci dt{font-weight:600;margin-top:12px}.sci dd{margin:2px 0 0;opacity:.9}
+@media(max-width:600px){.card ol{columns:1}.bars .b{grid-template-columns:90px minmax(0,1fr) 52px}.poll .o{grid-template-columns:34px minmax(0,1fr) 44px 44px}}
+</style>
+<main class="band"><div class="wrap">
+
+<section id="v-feel" class="view">
+  <h2>Part 1. Feel it</h2>
+  <p>Two rounds, 10 items each. Round 1 is a list. Round 2 is a story. Don't write anything while you study. Have a pen and paper ready for afterward.</p>
+
+  <div class="poll" data-poll="predict"></div>
+
+  <div class="step" data-round="0"></div>
+  <div class="step" data-round="1"></div>
+
+  <div class="step">
+    <h3>Our results</h3>
+    <p class="small">Everyone types both scores in the chat, like “5 and 9.” The presenter enters them here, separated by commas.</p>
+    <div class="row" style="gap:14px">
+      <label style="flex:1 1 240px">Round 1, list<input id="ta" placeholder="4, 6, 5" inputmode="numeric"></label>
+      <label style="flex:1 1 240px">Round 2, story<input id="tb" placeholder="9, 8, 10" inputmode="numeric"></label>
+    </div>
+    <div class="bars" id="tally" style="margin-top:12px"></div>
+  </div>
+
+  <div class="poll" data-poll="order"></div>
+
+  <div class="talk"><h3>Talk about it</h3><ul>
+    <li>Did the results match what you predicted at the start?</li>
+    <li>In the story round, how did you get the order back? What did your mind actually do?</li>
+    <li>Round 2 had an advantage, since you'd already practised once. Does that explain the whole gap?</li>
+  </ul></div>
+
+  <div class="sci">
+    <h3>What just happened?</h3>
+    <dl>
+      <dt>Narrative chaining (Bower &amp; Clark, 1969)</dt>
+      <dd>People who wove word lists into a story later recalled about 93% of the words. People who just studied the lists recalled about 13%. Same words, same study time. The researchers used separate groups to rule out practice effects, and the story effect was still huge.</dd>
+      <dt>Schemas and scripts (Bartlett, 1932; Schank &amp; Abelson, 1977)</dt>
+      <dd>A story gives each item a cause and a next step. Your mind already knows how stories go, so it stores the items as one scene and keeps the <i>order</i> for free.</dd>
+      <dt>Stories are privileged (Willingham, 2004)</dt>
+      <dd>The mind treats stories differently from other material. Causes, conflict and characters make them easier to understand and easier to remember.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="v-name" class="view">
+  <h2>Part 2. Name it</h2>
+  <p>Think of something from childhood you still remember <b>without trying</b>: a recipe, a song, a warning from a grandparent, a story from a school textbook, a line of cricket commentary. Type it in the chat in one sentence. The presenter adds it to the wall, and we tag it together.</p>
+
+<style>
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--mag);border-color:var(--mag);color:#fff}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:14px}
+.mem{background:var(--soft);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.mem p{margin:0;font-size:19px}.mem .who{font-size:14px;color:var(--mute)}
+.mem .n{font-family:"Rozha One",Georgia,serif;font-size:28px;color:var(--mag);line-height:1}
+.x{align-self:flex-end;background:none;border:0;color:var(--mute);cursor:pointer;min-height:36px;font-size:14px;text-decoration:underline}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:6px 18px;font-size:16px;margin:8px 0 0}
+.legend b{color:var(--mag)}
+</style>
+  <div class="step">
+    <h3>The ingredients of a sticky memory</h3>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="step">
+    <h3>Add a memory from the chat</h3>
+    <div class="row" style="gap:10px">
+      <input id="m-text" placeholder="The memory, in a sentence" style="flex:3 1 300px">
+      <input id="m-who" placeholder="Who shared it (optional)" style="flex:1 1 160px">
+      <button class="btn" id="m-add">Add to wall</button>
+    </div>
+  </div>
+
+  <div class="wall" id="wall"></div>
+  <p class="small" id="wall-empty"></p>
+
+  <div class="step" style="margin-top:18px">
+    <h3>What made our memories stick</h3>
+    <div class="bars" id="tagtally"></div>
+  </div>
+
+  <div class="poll" data-poll="ingredient"></div>
+
+  <div class="talk"><h3>Talk about it</h3><ul>
+    <li>Which ingredient showed up most on our wall? Were you surprised?</li>
+    <li>Which ingredients are almost never in a typical Atlas activity?</li>
+    <li>Which of these memories would someone from another country also understand? Why?</li>
+  </ul></div>
+
+  <div class="sci">
+    <h3>Why you could remember that</h3>
+    <dl>
+      <dt>Episodic memory (Tulving, 1972)</dt>
+      <dd>A childhood memory isn't saved as a fact. It's saved as a scene from your life, with a place, people and a time. Scenes last.</dd>
+      <dt>Emotion strengthens storage (McGaugh, 2004)</dt>
+      <dd>Emotional moments engage the amygdala, which helps the brain lock memories in. That's why some memories feel physical when they come back.</dd>
+      <dt>Dual coding (Paivio, 1971)</dt>
+      <dd>Words plus images, smells and sounds give a memory more than one path back. More ways in means more ways out.</dd>
+      <dt>Encoding specificity (Tulving &amp; Thomson, 1973)</dt>
+      <dd>A memory returns best when the cue matches how it was stored. Divers who learned words underwater recalled them best underwater (Godden &amp; Baddeley, 1975).</dd>
+      <dt>Spacing (Cepeda et al., 2006)</dt>
+      <dd>The songs and recipes you met again and again over the years got real-life spaced review. Spaced repetition beats cramming.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="v-use" class="view">
+  <h2>Part 3. Use it</h2>
+  <p>Here is a typical Atlas <b>Reading</b>. It's accurate, and it's forgettable. Choose 2 or 3 ingredients from Part 2 and rewrite it so a learner anywhere would remember it next month. You have <b>8 minutes</b>. Write in your own notes, then paste your remix in the chat.</p>
+
+<style>
+.dry{border-left:6px solid var(--line);padding:6px 0 6px 18px;color:var(--mute);font-size:20px}
+.dry h4{margin:0 0 6px;color:var(--ink);font-size:20px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.rules ol,.rules ul{margin:6px 0 0;padding-left:1.2em}.rules li{margin:4px 0}
+.gal .mem p{white-space:pre-wrap;font-size:17px}
+.vote{display:flex;gap:8px;align-items:center}.vote b{font-size:22px;min-width:2ch;text-align:center}
+</style>
+  <div class="step">
+    <span class="num">The original</span>
+    <div class="dry">
+      <h4>Reading: Why backups matter</h4>
+      Data loss can be caused by hardware failure, accidental deletion, theft or malware. To reduce risk, organizations should follow the 3-2-1 rule: keep three copies of important data, on two different types of storage, with one copy stored offsite. Backups should be tested regularly to confirm they can be restored. Automating backups reduces the risk of human error.
+    </div>
+  </div>
+
+  <div class="step rules">
+    <div><h3>How to remix</h3><ol>
+      <li>Choose 2 or 3 ingredients: emotion, senses, a person, repetition, stakes, surprise, a sequence, or “it was mine.”</li>
+      <li>Keep every fact. Change how it's told.</li>
+      <li>Paste it in the chat when time is up.</li>
+    </ol></div>
+    <div><h3>Check your remix</h3><ul>
+      <li>All the facts are there: 3 copies, 2 types of storage, 1 offsite, test it, automate it.</li>
+      <li>There is a person a learner could care about.</li>
+      <li>Something is at stake.</li>
+      <li>A learner in any country could see themselves in it.</li>
+    </ul></div>
+    <div><div class="row"><span class="timer" id="t-remix">8:00</span><button class="btn" id="go-remix">Start 8 minutes</button></div></div>
+  </div>
+
+  <div class="step">
+    <h3>Gallery: vote for the one you'll remember next month</h3>
+    <p class="small">The presenter pastes each remix from the chat. To vote, type its number in the chat.</p>
+    <div class="row" style="gap:10px"><textarea id="g-text" rows="3" placeholder="Paste a remix" style="flex:3 1 300px"></textarea><input id="g-who" placeholder="Who wrote it" style="flex:1 1 160px"><button class="btn" id="g-add">Add</button></div>
+    <div class="wall gal" id="gal"></div>
+  </div>
+
+  <div class="talk"><h3>Talk about it</h3><ul>
+    <li>What did the winning remix do that the original didn't?</li>
+    <li>Did any remix lose a fact? Is that a fair trade?</li>
+    <li>Would this remix work as a WHY video instead of a Reading?</li>
+  </ul></div>
+
+  <div class="sci">
+    <h3>What you just used</h3>
+    <dl>
+      <dt>The self-reference effect (Rogers, Kuiper &amp; Kirker, 1977)</dt>
+      <dd>People remember information much better when they connect it to themselves. A learner who sees their own life in the story keeps it.</dd>
+      <dt>Retrieval practice (Roediger &amp; Karpicke, 2006)</dt>
+      <dd>Pulling something out of memory strengthens it more than reading it again. You did that in Part 1, and a good story invites learners to do it too.</dd>
+      <dt>Stories change across cultures (Bartlett, 1932)</dt>
+      <dd>When English participants retold an unfamiliar Native American folk tale, they kept reshaping it to fit their own culture. Learners rebuild a story from what they already know. For a global audience, build on universal truths, like a challenge, a failure or an obstacle overcome, that everyone can find themselves in.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="v-moment" class="view">
+  <h2>The moment</h2>
+<style>
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin:16px 0 18px}
+.map div{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.map b{display:block;color:var(--mag)}.map span{font-size:16px}.map em{display:block;font-size:14px;color:var(--mute);font-style:normal;margin-top:4px}
+.lede{font-size:21px;max-width:68ch}
+</style>
+  <p class="lede">Remember the ingredients game? One of us saw a recipe, said every Indian boy remembers that one, and put every step in the right order without hesitating. That wasn't luck. A few seconds of real learning set off every principle below at once.</p>
+  <div class="map" id="map"></div>
+  <div class="poll" data-poll="atlas"></div>
+  <div class="sci">
+    <h3>The takeaway for designers</h3>
+    <p style="margin:0">You can't hand learners their childhood. You can give them a person, a problem, a sequence and a sensory detail, and a reason to see themselves in it. That's how a lesson becomes a moment.</p>
+  </div>
+</section>
+
+</div></main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* routing */
+const views=['feel','name','use','moment'];
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'feel';
+  views.forEach(n=>$('#v-'+n).classList.toggle('on',n===v));
+  $$('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+
+/* polls: presenter taps + / - as numbers arrive in the chat */
+const TAGNAMES=['Emotion','Senses','A person','Repetition','Stakes','Surprise','A sequence','It was mine'];
+const POLLS={
+  predict:['Before we start: which round will you remember better?',['The list','The story','No difference']],
+  order:['When you got items in the right order, how did you do it?',['I pictured the scene','I followed what caused what','I repeated the words','I guessed']],
+  ingredient:['Which ingredient is most missing from the courses we build?',TAGNAMES],
+  atlas:['Which Atlas activity type would you remix first?',['Reading','Quiz','Hands-on Activity','Video','Lab']]};
+let votes=load('wis-votes',{});
+function drawPoll(el){const id=el.dataset.poll,[q,opts]=POLLS[id],v=votes[id]||(votes[id]=opts.map(()=>0)),tot=v.reduce((a,b)=>a+b,0);
+  el.innerHTML='<span class="num">Vote: type the number in the chat</span><p class="q">'+q+'</p>'+opts.map((o,i)=>'<div class="o"><span class="k">'+(i+1)+'</span><div><div class="lab"><span>'+o+'</span><span>'+v[i]+(tot?' · '+Math.round(v[i]/tot*100)+'%':'')+'</span></div><div class="t"><div class="f" style="width:'+(tot?v[i]/tot*100:0)+'%"></div></div></div><button class="pm" data-p="'+id+'" data-i="'+i+'" data-d="-1" aria-label="Remove a vote for '+o+'">−</button><button class="pm" data-p="'+id+'" data-i="'+i+'" data-d="1" aria-label="Add a vote for '+o+'">+</button></div>').join('')+
+  '<div class="row" style="justify-content:space-between"><span class="small">'+tot+' vote'+(tot===1?'':'s')+'</span><button class="x" data-reset="'+id+'">Reset this vote</button></div>';}
+function drawPolls(){save('wis-votes',votes);$$('.poll').forEach(drawPoll)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-reset]');if(!b)return;
+  if(b.dataset.reset){votes[b.dataset.reset]=POLLS[b.dataset.reset][1].map(()=>0)}else{const a=votes[b.dataset.p];a[+b.dataset.i]=Math.max(0,a[+b.dataset.i]+ +b.dataset.d)}drawPolls()});
+drawPolls();
+
+/* Part 1: two rounds for everyone */
+const ROUNDS=[
+  {name:'Round 1: the list',items:['kite','lantern','goat','umbrella','mango','bicycle','letter','drum','rope','coin'],
+   show:it=>'<ol>'+it.map(i=>'<li>'+i+'</li>').join('')+'</ol>'},
+  {name:'Round 2: the story',items:['train','ticket','shawl','parrot','bucket','ladder','candle','chalk','bell','onion'],
+   show:()=>'<p style="margin:0">Leela ran for the last <b>train</b> home and only on board realized her <b>ticket</b> was gone. She shook out her <b>shawl</b>. Nothing. A <b>parrot</b> in a cage across the aisle flapped and tipped over a <b>bucket</b>, and stuck to the bottom was her ticket. The conductor climbed down a <b>ladder</b> from the luggage rack, held the ticket up to a <b>candle</b>, and marked it with a stub of <b>chalk</b>. Then he rang his <b>bell</b>, and the parrot\'s owner, laughing, handed Leela an <b>onion</b> for luck.</p>'}];
+let tick=null;
+function countdown(el,n,done){clearInterval(tick);const f=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);el.textContent=f(n);
+  tick=setInterval(()=>{n--;el.textContent=f(n);if(n<=0){clearInterval(tick);el.textContent='Time';done&&done()}},1000)}
+$$('[data-round]').forEach(el=>{const r=ROUNDS[+el.dataset.round],k=el.dataset.round;
+  el.innerHTML='<span class="num">'+r.name+'</span><h3>Study for 45 seconds, then clear your head for 30</h3>'+
+  '<p class="small">After studying, count backward from 300 by 7s in your head. Then write every item you remember on paper, <b>in order</b>.</p>'+
+  '<div class="row"><span class="timer" id="tm'+k+'">45</span><button class="btn" id="go'+k+'">Start round</button><button class="btn ghost hide" id="ans'+k+'">Show the answers</button></div>'+
+  '<div class="card hide" id="cd'+k+'">'+r.show(r.items)+'</div>'+
+  '<div class="hide" id="key'+k+'" style="margin-top:14px"><p><b>Answers, in order:</b> '+r.items.join(', ')+'</p><p class="small">Give yourself 1 point for each item you remembered. Then type your score in the chat.</p></div>';
+  $('#go'+k).addEventListener('click',()=>{const cd=$('#cd'+k),tm=$('#tm'+k);cd.classList.remove('hide');$('#key'+k).classList.add('hide');
+    countdown(tm,45,()=>{cd.classList.add('hide');tm.textContent='30';
+      setTimeout(()=>countdown(tm,30,()=>{tm.textContent='Write!';$('#ans'+k).classList.remove('hide')}),600)})});
+  $('#ans'+k).addEventListener('click',()=>$('#key'+k).classList.remove('hide'));});
+function nums(s){return s.split(/[,\s]+/).filter(Boolean).map(Number).filter(n=>Number.isFinite(n)&&n>=0&&n<=10)}
+function tally(){const a=nums($('#ta').value),b=nums($('#tb').value);save('wis-tally',[$('#ta').value,$('#tb').value]);
+  const avg=x=>x.length?x.reduce((p,c)=>p+c,0)/x.length:0;
+  $('#tally').innerHTML=[['Round 1, list',a,''],['Round 2, story',b,'m']].map(([l,x,c])=>'<div class="b"><span>'+l+'</span><div class="t"><div class="f '+c+'" style="width:'+avg(x)*10+'%"></div></div><span class="v">'+(x.length?avg(x).toFixed(1):'–')+'</span></div>').join('')+
+  '<p class="small">Average items remembered out of 10. '+(a.length||b.length?a.length+' list scores, '+b.length+' story scores.':'No scores yet.')+'</p>';}
+const tv=load('wis-tally',['','']);$('#ta').value=tv[0];$('#tb').value=tv[1];
+['#ta','#tb'].forEach(s=>$(s).addEventListener('input',tally));tally();
+
+/* Part 2 */
+const TAGS=[['Emotion','It made you feel something: pride, fear, love, embarrassment.'],['Senses','You can smell, taste, hear or see it.'],['A person','Someone specific is in the memory.'],['Repetition','You met it again and again over the years.'],['Stakes','Something could go wrong, or did.'],['Surprise','It broke a pattern you expected.'],['A sequence','It has steps that come in an order.'],['It was mine','It came from your own family, place or culture.']];
+$('#legend').innerHTML=TAGS.map(t=>'<div><b>'+t[0]+'.</b> '+t[1]+'</div>').join('');
+let wall=load('wis-wall',null);
+if(!wall)wall=[{t:'My grandmother\'s rule: never whistle in the house after dark.',w:'Sample, delete me',tags:['A person','Emotion','Repetition']},{t:'The smell of rain on hot ground on the first day of the monsoon.',w:'Sample, delete me',tags:['Senses','Repetition','It was mine']}];
+function drawWall(){save('wis-wall',wall);
+  $('#wall').innerHTML=wall.map((m,i)=>'<div class="mem"><p>'+esc(m.t)+'</p>'+(m.w?'<span class="who">'+esc(m.w)+'</span>':'')+
+    '<div class="tags">'+TAGS.map(t=>'<button class="chip" data-wi="'+i+'" data-t="'+t[0]+'" aria-pressed="'+m.tags.includes(t[0])+'">'+t[0]+'</button>').join('')+'</div><button class="x" data-del="'+i+'">Remove</button></div>').join('');
+  $('#wall-empty').textContent=wall.length?'':'The wall is empty. Add the first memory above.';
+  const c=TAGS.map(t=>wall.filter(m=>m.tags.includes(t[0])).length),mx=Math.max(1,...c);
+  $('#tagtally').innerHTML=TAGS.map((t,i)=>[t[0],c[i]]).sort((a,b)=>b[1]-a[1]).map(([l,n])=>'<div class="b"><span>'+l+'</span><div class="t"><div class="f m" style="width:'+n/mx*100+'%"></div></div><span class="v">'+n+'</span></div>').join('');}
+$('#wall').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.del!==undefined){wall.splice(+b.dataset.del,1);drawWall();return}
+  const m=wall[+b.dataset.wi],t=b.dataset.t;m.tags=m.tags.includes(t)?m.tags.filter(x=>x!==t):[...m.tags,t];drawWall();});
+$('#m-add').addEventListener('click',()=>{const t=$('#m-text').value.trim();if(!t)return;wall.push({t,w:$('#m-who').value.trim(),tags:[]});$('#m-text').value='';$('#m-who').value='';drawWall();$('#m-text').focus()});
+$('#m-text').addEventListener('keydown',e=>{if(e.key==='Enter')$('#m-add').click()});
+drawWall();
+
+/* Part 3 */
+$('#go-remix').addEventListener('click',()=>countdown($('#t-remix'),480));
+let gal=load('wis-gal',null);
+if(!gal)gal=[{t:'Meera had three days until her thesis was due when her laptop wouldn\'t turn on. Two years of work, gone? Then she remembered her uncle\'s rule: three copies, two kinds of storage, one far from home. Her pen drive was in her bag, and her drive copy was online. The copy at her parents\' house was the one she\'d never tested. It was blank. Now she tests every month, and her laptop backs itself up so she never has to remember.',w:'Sample, delete me',v:0}];
+function drawGal(){save('wis-gal',gal);
+  $('#gal').innerHTML=gal.map((g,i)=>'<div class="mem"><span class="n">#'+(i+1)+'</span><p>'+esc(g.t)+'</p>'+(g.w?'<span class="who">'+esc(g.w)+'</span>':'')+
+    '<div class="vote"><button class="pm" data-gv="'+i+'" data-d="-1" aria-label="Remove a vote">−</button><b>'+g.v+'</b><button class="pm" data-gv="'+i+'" data-d="1" aria-label="Add a vote">+</button><span class="small">votes</span></div><button class="x" data-gd="'+i+'">Remove</button></div>').join('')||'<p class="small">No remixes yet.</p>';
+  const top=Math.max(0,...gal.map(g=>g.v));$$('#gal .mem').forEach((el,i)=>el.style.outline=top&&gal[i].v===top?'3px solid var(--mag)':'');}
+$('#gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.gv!==undefined){const g=gal[+b.dataset.gv];g.v=Math.max(0,g.v+ +b.dataset.d)}else if(b.dataset.gd!==undefined)gal.splice(+b.dataset.gd,1);drawGal()});
+$('#g-add').addEventListener('click',()=>{const t=$('#g-text').value.trim();if(!t)return;gal.push({t,w:$('#g-who').value.trim(),v:0});$('#g-text').value='';$('#g-who').value='';drawGal()});
+drawGal();
+
+/* The moment */
+const MAP=[['Encoding specificity','The recipe was the cue. It matched how the memory was first stored, so it came straight back.','Part 2'],
+['Episodic memory','It wasn\'t a fact. It was a scene from childhood, with a kitchen, family and a feeling.','Part 2'],
+['Emotion','Home, family and nostalgia are strong emotional tags. That\'s why it felt physical.','Part 2'],
+['Dual coding','Smell, taste and the look of the ingredients gave the memory several paths back.','Part 2'],
+['Schemas and scripts','A recipe is a story with a fixed order, so the sequence came back whole.','Part 1'],
+['Spacing','Years of meeting it again at the table worked as natural spaced review.','Part 2'],
+['Retrieval practice','The game asked for the order, not just recognition, and that strengthened it again.','Part 3'],
+['Self-reference','It was his own culture\'s recipe. It stuck because it was his.','Part 3']];
+$('#map').innerHTML=MAP.map(m=>'<div><b>'+m[0]+'</b><span>'+m[1]+'</span><em>You saw this in '+m[2]+'</em></div>').join('');
+}
+</script>
+</body>
+</html>
